@@ -2,3 +2,7 @@ CMDLINE:rpi = "${@bb.utils.contains("DISTRO_FEATURES", "ostree", "dwc_otg.lpm_en
 			"dwc_otg.lpm_enable=0 console=serial0,115200 root=/dev/mmcblk0p2 rootfstype=ext4 rootwait ip=dhcp", d)}"
 
 PACKAGE_ARCH:rpi = "${MACHINE_ARCH}"
+
+CMDLINE_BRCMFMAC:raspberrypi4 = "brcmfmac.roamoff=1 brcmfmac.feature_disable=0x82000"
+
+CMDLINE:append:raspberrypi4 = " ${CMDLINE_BRCMFMAC}"
